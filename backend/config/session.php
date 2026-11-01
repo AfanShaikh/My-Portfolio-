@@ -1,4 +1,3 @@
-
 <?php
 
 // ==========================================
@@ -37,4 +36,3 @@ session_name("AFAN_PORTFOLIO_SESSION");
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
-
