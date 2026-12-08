@@ -1,0 +1,61 @@
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+dist/
+**/dist/
+build/
+**/build/
+dist-ssr/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# PHP temporary and cache files
+*.cache
+*.tmp
+*.temp
+.phpunit.cache/
+.phpunit.result.cache
+
+# PHP error logs
+php_error.log
+error_log
+
+# Local database backups
+*.sql.bak
+*.sql.backup
+*.dump
+
+# Local uploaded files
+backend/uploads/
+
+# Test and coverage output
+coverage/
+.phpunit.cache/
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor files
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Local development files
+*.local

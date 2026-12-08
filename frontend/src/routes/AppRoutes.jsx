@@ -3,12 +3,19 @@ import { Routes, Route, Navigate } from 'react-router-dom'
 
 import PublicLayout from '../layouts/PublicLayout'
 import ProtectedRoute from './ProtectedRoute'
+
 import Hero from '../components/Hero/Hero'
+import About from '../components/About/About'
 
 // Temporary page components.
 // We'll replace these with the actual pages as we build them.
 function Home() {
-  return <Hero />
+  return (
+    <>
+      <Hero />
+      <About />
+    </>
+  )
 }
 
 function AdminLogin() {

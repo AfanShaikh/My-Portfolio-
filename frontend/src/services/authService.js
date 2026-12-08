@@ -1,8 +1,8 @@
 
 import axios from "axios";
 
-// PHP backend API URL
-const API_URL = "http://localhost:8000/routes/auth.php";
+// PHP backend API URL from environment variables
+const API_URL = `${import.meta.env.VITE_API_BASE_URL}/routes/auth.php`;
 
 // Axios instance
 const api = axios.create({

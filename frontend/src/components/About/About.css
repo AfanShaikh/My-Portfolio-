@@ -1,0 +1,545 @@
+
+/* ========================================
+   ABOUT SECTION
+======================================== */
+
+.about-section {
+  position: relative;
+  overflow: hidden;
+  padding-block: 112px;
+  border-top: none;
+}
+
+/* Divider between Hero and About */
+/* Matched to Figma's Rule component */
+
+.about-divider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1152px, calc(100% - 48px));
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(124, 58, 237, 0.15) 20%,
+    rgba(124, 58, 237, 0.15) 80%,
+    transparent
+  );
+}
+
+.about-container {
+  width: 100%;
+  max-width: 1152px;
+}
+
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
+.about-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 64px;
+}
+
+/* ========================================
+   PROFILE CARD
+======================================== */
+
+.about-profile-wrapper {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  margin-inline: auto;
+}
+
+.about-profile-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  padding: 32px;
+  background: rgba(11, 11, 20, 0.9);
+  border: 1px solid rgba(124, 58, 237, 0.16);
+  border-radius: 16px;
+  box-shadow: 0 40px 80px rgba(0, 0, 0, 0.4);
+}
+
+/* Profile Header */
+
+.about-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0;
+  border: none;
+}
+
+.about-avatar {
+  width: 64px;
+  height: 64px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #6d28d9, #a855f7);
+  box-shadow: 0 0 32px rgba(109, 40, 217, 0.4);
+  color: #ffffff;
+  font-family: var(--font-heading);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.about-profile-details h3 {
+  margin-bottom: 3px;
+  color: #f0eeff;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.about-profile-details p {
+  color: #7b7a9e;
+  font-family: var(--font-code);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+/* ========================================
+   PERSONAL FACTS
+======================================== */
+
+.about-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1px;
+  overflow: hidden;
+  padding: 1px;
+  border-radius: 12px;
+  background: rgba(124, 58, 237, 0.08);
+}
+
+.about-fact {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px;
+  background: rgba(11, 11, 20, 0.95);
+  border: none;
+  border-radius: 0;
+  transition: background 0.25s ease;
+}
+
+.about-fact:hover {
+  background: rgba(21, 21, 33, 0.95);
+  transform: none;
+}
+
+.about-fact-label {
+  color: #4a4870;
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.about-fact-value {
+  color: #c4b5fd;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   INTERESTS
+======================================== */
+
+.about-interests {
+  padding: 0;
+  border: none;
+}
+
+.about-interests h4 {
+  margin-bottom: 12px;
+  color: #4a4870;
+  font-family: var(--font-code);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+}
+
+.about-interest-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.about-interest {
+  padding: 5px 10px;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 6px;
+  background: rgba(124, 58, 237, 0.08);
+  color: #c4b5fd;
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ========================================
+   AVAILABILITY BADGE
+======================================== */
+
+.about-availability {
+  position: absolute;
+  right: -16px;
+  bottom: -16px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  background: rgba(6, 6, 12, 0.95);
+  border: 1px solid rgba(16, 185, 129, 0.25);
+  border-radius: 12px;
+  color: #6ee7b7;
+  font-family: var(--font-code);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.about-availability-dot {
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: #34d399;
+  box-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
+}
+
+/* ========================================
+   ABOUT CONTENT
+======================================== */
+
+.about-content {
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* About Me Label */
+
+.about-section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  color: #7c3aed;
+  font-family: var(--font-code);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.about-section-label span {
+  display: block;
+  width: 20px;
+  height: 1px;
+  flex-shrink: 0;
+  border-radius: 0;
+  background: linear-gradient(
+    to right,
+    #7c3aed,
+    transparent
+  );
+}
+
+/* About Heading */
+
+.about-title {
+  margin: 0;
+  color: #f0eeff;
+  font-family: var(--font-heading);
+  font-size: clamp(32px, 4vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+/* Description */
+
+.about-description {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-description p {
+  margin: 0;
+  color: #7b7a9e;
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+.about-description strong {
+  color: #c4b5fd;
+  font-weight: 600;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.about-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 0;
+  padding-top: 8px;
+}
+
+.about-button {
+  min-height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 17px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.5;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.about-button:hover {
+  transform: translateY(-2px);
+}
+
+.about-button-primary {
+  background: linear-gradient(135deg, #6d28d9, #a855f7);
+  color: #ffffff;
+}
+
+.about-button-primary:hover {
+  box-shadow: 0 8px 24px rgba(124, 58, 237, 0.25);
+}
+
+.about-button-secondary {
+  background: rgba(124, 58, 237, 0.1);
+  border-color: rgba(124, 58, 237, 0.28);
+  color: #c4b5fd;
+}
+
+.about-button-secondary:hover {
+  background: rgba(124, 58, 237, 0.16);
+  border-color: rgba(124, 58, 237, 0.45);
+}
+
+/* ========================================
+   LARGE SCREENS
+======================================== */
+
+@media (min-width: 1440px) {
+  .about-layout {
+    gap: 64px;
+  }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1080px) {
+  .about-section {
+    padding-block: 90px;
+  }
+
+  .about-layout {
+    gap: 40px;
+  }
+
+  .about-profile-card {
+    padding: 25px;
+    gap: 22px;
+  }
+
+  .about-fact {
+    padding: 13px;
+  }
+
+  .about-title {
+    font-size: 44px;
+  }
+
+  .about-description p {
+    font-size: 14px;
+  }
+}
+
+/* ========================================
+   SMALL TABLET
+======================================== */
+
+@media (max-width: 760px) {
+  .about-section {
+    padding-block: 75px;
+  }
+
+  .about-layout {
+    grid-template-columns: 1fr;
+    gap: 60px;
+  }
+
+  .about-profile-wrapper {
+    width: 100%;
+    max-width: 500px;
+  }
+
+  .about-content {
+    width: 100%;
+    max-width: 650px;
+    margin-inline: auto;
+  }
+
+  .about-title {
+    font-size: 46px;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+  .about-section {
+    padding-block: 60px;
+  }
+
+  .about-layout {
+    gap: 55px;
+  }
+
+  .about-profile-card {
+    padding: 21px;
+    gap: 20px;
+  }
+
+  .about-avatar {
+    width: 54px;
+    height: 54px;
+    font-size: 20px;
+  }
+
+  .about-profile-details h3 {
+    font-size: 16px;
+  }
+
+  .about-profile-details p {
+    font-size: 11px;
+  }
+
+  .about-fact {
+    padding: 11px;
+  }
+
+  .about-fact-value {
+    font-size: 12px;
+  }
+
+  .about-interest {
+    font-size: 10px;
+  }
+
+  .about-availability {
+    right: 8px;
+    bottom: -16px;
+    padding: 8px 12px;
+    font-size: 10px;
+  }
+
+  .about-content {
+    gap: 20px;
+  }
+
+  .about-title {
+    font-size: 39px;
+  }
+
+  .about-description {
+    gap: 14px;
+  }
+
+  .about-description p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .about-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .about-button {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   VERY SMALL MOBILE
+======================================== */
+
+@media (max-width: 320px) {
+  .about-profile-card {
+    padding: 17px;
+  }
+
+  .about-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .about-title {
+    font-size: 34px;
+  }
+
+  .about-availability {
+    right: 5px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .about-fact,
+  .about-button {
+    transition: none;
+  }
+
+  .about-fact:hover,
+  .about-button:hover {
+    transform: none;
+  }
+}

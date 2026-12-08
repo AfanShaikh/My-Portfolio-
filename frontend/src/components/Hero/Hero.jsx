@@ -202,6 +202,16 @@ function Hero() {
           </div>
         </div>
       </div>
+
+      {/* Scroll Indicator */}
+      <a
+        href="#about"
+        className="hero-scroll-indicator"
+        aria-label="Scroll to About section"
+      >
+        <span className="hero-scroll-text">SCROLL</span>
+        <span className="hero-scroll-line" aria-hidden="true" />
+      </a>
     </section>
   )
 }
