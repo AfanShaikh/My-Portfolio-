@@ -9,7 +9,7 @@ const ABOUT_FACTS = [
   },
   {
     label: "Year",
-    value: "2025 Graduate",
+    value: "2026 Graduate",
   },
   {
     label: "Focus",
@@ -32,9 +32,6 @@ const INTERESTS = [
 function About() {
   return (
     <section id="about" className="about-section section">
-      {/* Section Divider */}
-      <div className="about-divider" aria-hidden="true" />
-
       <div className="about-container container">
         <div className="about-layout">
           {/* Profile Card */}

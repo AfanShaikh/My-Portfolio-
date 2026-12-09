@@ -1,4 +1,3 @@
-
 /* ========================================
    ABOUT SECTION
 ======================================== */
@@ -8,25 +7,6 @@
   overflow: hidden;
   padding-block: 112px;
   border-top: none;
-}
-
-/* Divider between Hero and About */
-/* Matched to Figma's Rule component */
-
-.about-divider {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1152px, calc(100% - 48px));
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    rgba(124, 58, 237, 0.15) 20%,
-    rgba(124, 58, 237, 0.15) 80%,
-    transparent
-  );
 }
 
 .about-container {
@@ -262,11 +242,7 @@
   height: 1px;
   flex-shrink: 0;
   border-radius: 0;
-  background: linear-gradient(
-    to right,
-    #7c3aed,
-    transparent
-  );
+  background: linear-gradient(to right, #7c3aed, transparent);
 }
 
 /* About Heading */

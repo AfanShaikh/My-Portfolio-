@@ -1,0 +1,12 @@
+.section-divider {
+  width: min(1152px, calc(100% - 48px));
+  height: 1px;
+  margin: 0 auto;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(124, 58, 237, 0.15) 20%,
+    rgba(124, 58, 237, 0.15) 80%,
+    transparent
+  );
+}

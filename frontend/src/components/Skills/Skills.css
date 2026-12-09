@@ -1,0 +1,217 @@
+
+.skills-section {
+  position: relative;
+  padding: 112px 24px;
+  overflow: hidden;
+  background: transparent;
+}
+
+.skills-background-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 60% 50% at 50% 100%,
+    rgba(109, 40, 217, 0.05) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.skills-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1152px;
+  margin: 0 auto;
+}
+
+/* Section Header */
+.skills-header {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-bottom: 56px;
+}
+
+.skills-section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: #7c3aed;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.skills-section-label span {
+  width: 20px;
+  height: 1px;
+  background: linear-gradient(to right, #7c3aed, transparent);
+}
+
+.skills-title {
+  margin: 0;
+  color: #f1f0ff;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+.skills-description {
+  display: none;
+  max-width: 320px;
+  margin: 0;
+  color: #4a4870;
+  font-size: 14px;
+  line-height: 1.7;
+  text-align: right;
+}
+
+/* Skills Rows */
+.skills-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.skills-row {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 32px 0;
+}
+
+.skills-row:not(:last-child) {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.skills-category {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.skills-number {
+  color: #3e3c5a;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.skills-category-name {
+  font-family: "Outfit", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.skills-items {
+  display: flex;
+  flex: 1;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.skills-item {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  border-radius: 12px;
+  background: rgba(11, 11, 20, 0.9);
+  color: #c4b5fd;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.5;
+  transition:
+    transform 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.skills-item:hover {
+  transform: translateY(-2px);
+  border-color: rgba(124, 58, 237, 0.35);
+  background: rgba(124, 58, 237, 0.08);
+}
+
+/* 1080px and above */
+@media (min-width: 1080px) {
+  .skills-header {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .skills-description {
+    display: block;
+  }
+}
+
+/* 760px and above */
+@media (min-width: 760px) {
+  .skills-row {
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 0;
+  }
+
+  .skills-category {
+    width: 192px;
+  }
+}
+
+/* 480px and below */
+@media (max-width: 480px) {
+  .skills-section {
+    padding: 80px 20px;
+  }
+
+  .skills-header {
+    margin-bottom: 40px;
+  }
+
+  .skills-title {
+    font-size: 32px;
+  }
+
+  .skills-row {
+    padding: 26px 0;
+  }
+
+  .skills-item {
+    padding: 7px 12px;
+    font-size: 12px;
+  }
+}
+
+/* 320px and below */
+@media (max-width: 320px) {
+  .skills-section {
+    padding: 64px 16px;
+  }
+
+  .skills-title {
+    font-size: 28px;
+  }
+
+  .skills-category-name {
+    font-size: 15px;
+  }
+
+  .skills-items {
+    gap: 8px;
+  }
+
+  .skills-item {
+    padding: 7px 10px;
+    font-size: 11px;
+  }
+}
