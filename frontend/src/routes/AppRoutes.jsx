@@ -8,6 +8,7 @@ import Hero from '../components/Hero/Hero'
 import About from '../components/About/About'
 import Skills from '../components/Skills/Skills'
 import SectionDivider from '../components/SectionDivider/SectionDivider'
+import Projects from "../components/Projects/Projects";
 
 // Temporary page components.
 // We'll replace these with the actual pages as we build them.
@@ -19,6 +20,8 @@ function Home() {
       <About />
       <SectionDivider />
       <Skills />
+      <SectionDivider />
+      <Projects />
     </>
   )
 }
