@@ -65,6 +65,20 @@ class ProjectController
             $errors[] = "Project title is required and must not exceed 150 characters.";
         }
 
+        // Validate tagline
+        $tagline = $data["tagline"] ?? "";
+
+        if (!is_string($tagline)) {
+            $errors[] = "Project tagline must be text.";
+            $tagline = "";
+        } else {
+            $tagline = trim($tagline);
+        }
+
+        if ($tagline === "" || strlen($tagline) > 180) {
+            $errors[] = "Project tagline is required and must not exceed 180 characters.";
+        }
+
         // Validate description
         $description = $data["description"] ?? "";
 
@@ -199,6 +213,7 @@ class ProjectController
             "success" => true,
             "data" => [
                 "title" => $title,
+                "tagline" => $tagline,
                 "slug" => $slug,
                 "description" => $description,
                 "technologies" => array_values(
@@ -358,6 +373,68 @@ class ProjectController
 
             throw $e;
         }
+    }
+
+    // Move a project up or down (admin only)
+    public function moveProject(
+        int $id,
+        string $direction,
+        array $data
+    ): array {
+        if (!$this->isAdminAuthenticated()) {
+            return [
+                "success" => false,
+                "message" => "Admin authentication required.",
+                "httpStatus" => 401
+            ];
+        }
+
+        if (!$this->verifyCsrfToken($data)) {
+            return [
+                "success" => false,
+                "message" => "Invalid security token.",
+                "httpStatus" => 403
+            ];
+        }
+
+        if ($id <= 0) {
+            return [
+                "success" => false,
+                "message" => "Invalid project ID.",
+                "httpStatus" => 400
+            ];
+        }
+
+        if (!in_array($direction, ["up", "down"], true)) {
+            return [
+                "success" => false,
+                "message" => "Direction must be up or down.",
+                "httpStatus" => 400
+            ];
+        }
+
+        if (!$this->project->findById($id)) {
+            return [
+                "success" => false,
+                "message" => "Project not found.",
+                "httpStatus" => 404
+            ];
+        }
+
+        $moved = $this->project->move($id, $direction);
+
+        if (!$moved) {
+            return [
+                "success" => false,
+                "message" => "Project cannot be moved any further in that direction.",
+                "httpStatus" => 409
+            ];
+        }
+
+        return [
+            "success" => true,
+            "message" => "Project position updated successfully."
+        ];
     }
 
     // Delete a project (admin only)

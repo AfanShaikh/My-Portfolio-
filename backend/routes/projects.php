@@ -52,10 +52,50 @@ try {
             break;
 
 
-        // CREATE PROJECT
+        // CREATE PROJECT OR MOVE PROJECT
         case "POST":
 
-            $result = $projectController->createProject($data);
+            if ($action === "move") {
+
+                // Validate project ID
+                if (!$id || $id <= 0) {
+
+                    $result = [
+                        "success" => false,
+                        "message" => "A valid project ID is required.",
+                        "httpStatus" => 400
+                    ];
+
+                    break;
+                }
+
+                // Validate move direction
+                $direction = $data["direction"] ?? "";
+
+                if (!is_string($direction)) {
+
+                    $result = [
+                        "success" => false,
+                        "message" => "Direction must be up or down.",
+                        "httpStatus" => 400
+                    ];
+
+                    break;
+                }
+
+                // Admin: move project up or down
+                $result = $projectController->moveProject(
+                    $id,
+                    $direction,
+                    $data
+                );
+
+            } else {
+
+                // Admin: create a project
+                $result = $projectController->createProject($data);
+
+            }
 
             break;
 

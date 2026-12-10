@@ -34,6 +34,8 @@ CREATE TABLE projects (
 
     title VARCHAR(150) NOT NULL,
 
+    tagline VARCHAR(180) NOT NULL DEFAULT '',
+
     slug VARCHAR(180) NOT NULL UNIQUE,
 
     description TEXT NOT NULL,
@@ -47,6 +49,8 @@ CREATE TABLE projects (
     live_url VARCHAR(255) DEFAULT NULL,
 
     is_featured BOOLEAN DEFAULT FALSE,
+
+    display_order INT UNSIGNED NOT NULL DEFAULT 0,
 
     status ENUM('draft', 'published') DEFAULT 'draft',
 
