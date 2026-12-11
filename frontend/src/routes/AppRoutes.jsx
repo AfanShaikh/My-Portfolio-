@@ -1,14 +1,14 @@
+import { Routes, Route, Navigate } from "react-router-dom";
 
-import { Routes, Route, Navigate } from 'react-router-dom'
+import PublicLayout from "../layouts/PublicLayout";
+import ProtectedRoute from "./ProtectedRoute";
 
-import PublicLayout from '../layouts/PublicLayout'
-import ProtectedRoute from './ProtectedRoute'
-
-import Hero from '../components/Hero/Hero'
-import About from '../components/About/About'
-import Skills from '../components/Skills/Skills'
-import SectionDivider from '../components/SectionDivider/SectionDivider'
+import Hero from "../components/Hero/Hero";
+import About from "../components/About/About";
+import Skills from "../components/Skills/Skills";
+import SectionDivider from "../components/SectionDivider/SectionDivider";
 import Projects from "../components/Projects/Projects";
+import Journey from "../components/Journey/Journey";
 
 // Temporary page components.
 // We'll replace these with the actual pages as we build them.
@@ -22,28 +22,30 @@ function Home() {
       <Skills />
       <SectionDivider />
       <Projects />
+      <SectionDivider />
+      <Journey />
     </>
-  )
+  );
 }
 
 function AdminLogin() {
-  return <div>Admin Login Page</div>
+  return <div>Admin Login Page</div>;
 }
 
 function AdminDashboard() {
-  return <div>Admin Dashboard</div>
+  return <div>Admin Dashboard</div>;
 }
 
 function ManageProjects() {
-  return <div>Manage Projects</div>
+  return <div>Manage Projects</div>;
 }
 
 function ManageMessages() {
-  return <div>Manage Messages</div>
+  return <div>Manage Messages</div>;
 }
 
 function NotFound() {
-  return <div>404 - Page Not Found</div>
+  return <div>404 - Page Not Found</div>;
 }
 
 function AppRoutes() {
@@ -68,7 +70,7 @@ function AppRoutes() {
       <Route path="/404" element={<NotFound />} />
       <Route path="*" element={<Navigate to="/404" replace />} />
     </Routes>
-  )
+  );
 }
 
-export default AppRoutes
+export default AppRoutes;

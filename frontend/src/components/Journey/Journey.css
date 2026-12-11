@@ -1,0 +1,648 @@
+
+/* ========================================
+   JOURNEY SECTION
+======================================== */
+
+.journey-section {
+  position: relative;
+  overflow: hidden;
+  padding: 112px 24px;
+  background: transparent;
+}
+
+.journey-background-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 65% 35% at 50% 0%,
+    rgba(109, 40, 217, 0.07) 0%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+.journey-container {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  text-align: left;
+}
+
+/* ========================================
+   SHARED SECTION LABEL
+======================================== */
+
+.journey-section-label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 24px;
+  color: #7c3aed;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+
+.journey-section-label span {
+  width: 20px;
+  height: 1px;
+  flex-shrink: 0;
+  background: linear-gradient(to right, #7c3aed, transparent);
+}
+
+/* ========================================
+   TIMELINE HEADER
+======================================== */
+
+.journey-header {
+  margin-bottom: 56px;
+}
+
+.journey-title {
+  margin: 0;
+  color: #f1f0ff;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(32px, 4vw, 44px);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -1px;
+}
+
+/* ========================================
+   TIMELINE CARDS
+======================================== */
+
+.journey-timeline-list {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.journey-timeline-list::before {
+  position: absolute;
+  top: 7px;
+  right: 8%;
+  left: 8%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    rgba(124, 58, 237, 0.12),
+    rgba(124, 58, 237, 0.65),
+    rgba(124, 58, 237, 0.12)
+  );
+  content: "";
+}
+
+.journey-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.journey-card-marker {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 15px;
+  height: 15px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: #0b0b14;
+}
+
+.journey-card-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #8b5cf6;
+  box-shadow: 0 0 14px rgba(139, 92, 246, 0.65);
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.journey-card:hover .journey-card-dot {
+  transform: scale(1.4);
+  box-shadow: 0 0 20px rgba(139, 92, 246, 0.85);
+}
+
+.journey-card-content {
+  min-width: 0;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  padding: 17px 14px;
+  border: 1px solid rgba(124, 58, 237, 0.12);
+  border-radius: 12px;
+  background: rgba(11, 11, 20, 0.9);
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background 0.25s ease;
+}
+
+.journey-card:hover .journey-card-content {
+  transform: translateY(-4px);
+  border-color: rgba(124, 58, 237, 0.35);
+  background: rgba(17, 15, 29, 0.98);
+}
+
+.journey-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 7px;
+}
+
+.journey-card-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 7px;
+  border: 1px solid rgba(124, 58, 237, 0.2);
+  border-radius: 5px;
+  background: rgba(124, 58, 237, 0.1);
+  color: #c4b5fd;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 9px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.journey-card-period {
+  color: #686582;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 10px;
+  line-height: 1.5;
+}
+
+.journey-card-title {
+  margin: 0;
+  color: #e9e6fa;
+  font-family: "Outfit", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.journey-card-description {
+  margin: 0;
+  color: #85819f;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+/* ========================================
+   DIVIDER BETWEEN JOURNEY PARTS
+======================================== */
+
+.journey-divider {
+  width: 82%;
+  height: 1px;
+  margin: 110px auto 130px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(124, 58, 237, 0.12),
+    rgba(124, 58, 237, 0.2),
+    rgba(124, 58, 237, 0.12),
+    transparent
+  );
+}
+
+/* ========================================
+   WHAT I BRING TO A TEAM
+======================================== */
+
+.journey-strengths {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.42fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 64px;
+}
+
+.journey-strengths-intro {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding-top: 0;
+}
+
+.journey-strengths-intro .journey-section-label {
+  margin-bottom: 22px;
+}
+
+/* Left heading */
+
+.journey-strengths-title {
+  max-width: 300px;
+  margin: 0 0 22px;
+  color: #f1f0ff;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(42px, 3.8vw, 54px);
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -1.6px;
+}
+
+/* Left description */
+
+.journey-strengths-description {
+  max-width: 390px;
+  margin: 0;
+  color: #85819f;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* ========================================
+   HIRE ME BUTTON
+======================================== */
+
+.journey-hire-button {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 26px;
+  padding: 9px 16px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #6d28d9, #a855f7);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.journey-hire-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 18px rgba(124, 58, 237, 0.3);
+}
+
+.journey-hire-button span {
+  font-size: 16px;
+  transition: transform 0.25s ease;
+}
+
+.journey-hire-button:hover span {
+  transform: translateX(3px);
+}
+
+/* ========================================
+   STRENGTHS PANEL
+======================================== */
+
+.journey-strengths-list {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding: 22px 28px;
+  border: 1px solid rgba(124, 58, 237, 0.1);
+  border-radius: 12px;
+  background: rgba(11, 11, 20, 0.9);
+}
+
+.journey-strength-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 17px 0;
+}
+
+.journey-strength-item:first-child {
+  padding-top: 0;
+}
+
+.journey-strength-item:last-child {
+  padding-bottom: 0;
+}
+
+.journey-strength-item:not(:last-child) {
+  border-bottom: 1px solid rgba(124, 58, 237, 0.1);
+}
+
+.journey-strength-number {
+  flex-shrink: 0;
+  width: 16px;
+  padding-top: 2px;
+  color: #555071;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.journey-strength-content {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.journey-strength-title {
+  margin: 0;
+  color: #e9e6fa;
+  font-family: "Outfit", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.journey-strength-description {
+  margin: 0;
+  color: #85819f;
+  font-size: 13px;
+  line-height: 1.65;
+}
+
+/* ========================================
+   LARGE SCREENS
+======================================== */
+
+@media (min-width: 1440px) {
+  .journey-strengths {
+    gap: 64px;
+  }
+
+  .journey-strengths-list {
+    padding: 22px 28px;
+  }
+}
+
+/* ========================================
+   TABLET
+======================================== */
+
+@media (max-width: 1080px) {
+  .journey-section {
+    padding: 90px 24px;
+  }
+
+  .journey-timeline-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    row-gap: 30px;
+  }
+
+  .journey-timeline-list::before {
+    display: none;
+  }
+
+  .journey-card {
+    gap: 12px;
+  }
+
+  .journey-card-marker {
+    margin-left: 14px;
+  }
+
+  .journey-card-content {
+    min-height: 185px;
+  }
+
+  .journey-divider {
+    width: 90%;
+    margin: 85px auto 95px;
+  }
+
+  .journey-strengths {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    gap: 36px;
+  }
+
+  .journey-strengths-title {
+    font-size: 44px;
+  }
+
+  .journey-strengths-list {
+    padding: 20px 22px;
+  }
+
+  .journey-strength-item {
+    padding: 16px 0;
+  }
+}
+
+/* ========================================
+   SMALL TABLET
+======================================== */
+
+@media (max-width: 760px) {
+  .journey-section {
+    padding: 75px 24px;
+  }
+
+  .journey-header {
+    margin-bottom: 42px;
+  }
+
+  .journey-timeline-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px 14px;
+  }
+
+  .journey-card-content {
+    min-height: 175px;
+  }
+
+  .journey-divider {
+    width: 100%;
+    margin: 75px auto 80px;
+  }
+
+  .journey-strengths {
+    grid-template-columns: 1fr;
+    align-items: start;
+    gap: 36px;
+  }
+
+  .journey-strengths-intro {
+    max-width: 550px;
+  }
+
+  .journey-strengths-title {
+    max-width: 380px;
+    font-size: 48px;
+  }
+
+  .journey-strengths-description {
+    max-width: 480px;
+  }
+
+  .journey-strengths-list {
+    width: 100%;
+  }
+}
+
+/* ========================================
+   MOBILE
+======================================== */
+
+@media (max-width: 480px) {
+  .journey-section {
+    padding: 60px 20px;
+  }
+
+  .journey-section-label {
+    margin-bottom: 20px;
+    font-size: 11px;
+  }
+
+  .journey-title {
+    font-size: 34px;
+  }
+
+  .journey-header {
+    margin-bottom: 36px;
+  }
+
+  .journey-timeline-list {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .journey-card {
+    gap: 10px;
+  }
+
+  .journey-card-marker {
+    margin-left: 12px;
+  }
+
+  .journey-card-content {
+    min-height: auto;
+    gap: 12px;
+    padding: 17px;
+  }
+
+  .journey-card-title {
+    font-size: 16px;
+  }
+
+  .journey-card-description {
+    font-size: 13px;
+  }
+
+  .journey-divider {
+    margin: 65px auto 70px;
+  }
+
+  .journey-strengths {
+    gap: 30px;
+  }
+
+  .journey-strengths-intro .journey-section-label {
+    margin-bottom: 20px;
+  }
+
+  .journey-strengths-title {
+    max-width: 320px;
+    margin-bottom: 20px;
+    font-size: 42px;
+    letter-spacing: -1px;
+  }
+
+  .journey-strengths-description {
+    font-size: 13px;
+  }
+
+  .journey-hire-button {
+    min-height: 44px;
+    margin-top: 24px;
+    padding: 9px 16px;
+    font-size: 12px;
+  }
+
+  .journey-strengths-list {
+    padding: 18px;
+  }
+
+  .journey-strength-item {
+    gap: 12px;
+    padding: 17px 0;
+  }
+
+  .journey-strength-title {
+    font-size: 14px;
+  }
+
+  .journey-strength-description {
+    font-size: 12px;
+  }
+}
+
+/* ========================================
+   VERY SMALL MOBILE
+======================================== */
+
+@media (max-width: 320px) {
+  .journey-section {
+    padding: 55px 16px;
+  }
+
+  .journey-title {
+    font-size: 30px;
+  }
+
+  .journey-card-content {
+    padding: 14px;
+  }
+
+  .journey-card-meta {
+    gap: 6px;
+  }
+
+  .journey-card-period {
+    font-size: 9px;
+  }
+
+  .journey-strengths-title {
+    font-size: 36px;
+  }
+
+  .journey-strengths-list {
+    padding: 14px;
+  }
+
+  .journey-strength-item {
+    gap: 9px;
+  }
+}
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .journey-card-content,
+  .journey-card-dot,
+  .journey-hire-button,
+  .journey-hire-button span {
+    transition: none;
+  }
+
+  .journey-card:hover .journey-card-content,
+  .journey-hire-button:hover {
+    transform: none;
+  }
+}
