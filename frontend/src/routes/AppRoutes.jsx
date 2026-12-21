@@ -9,6 +9,7 @@ import Skills from "../components/Skills/Skills";
 import SectionDivider from "../components/SectionDivider/SectionDivider";
 import Projects from "../components/Projects/Projects";
 import Journey from "../components/Journey/Journey";
+import Contact from "../components/Contact/Contact";
 
 // Temporary page components.
 // We'll replace these with the actual pages as we build them.
@@ -24,6 +25,8 @@ function Home() {
       <Projects />
       <SectionDivider />
       <Journey />
+      <SectionDivider />
+      <Contact />
     </>
   );
 }
