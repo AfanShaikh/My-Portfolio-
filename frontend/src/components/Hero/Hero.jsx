@@ -43,7 +43,7 @@ function Hero() {
           </div>
 
           <div className="hero-socials">
-            <span className="hero-social-label">Find me on</span>
+            <span className="hero-social-label">Find me</span>
 
             <a
               href="https://github.com/AfanShaikh"
