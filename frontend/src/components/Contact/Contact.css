@@ -292,7 +292,26 @@
 .contact-form-group textarea:focus {
   border-color: rgba(139, 92, 246, 0.65);
   background: rgba(20, 17, 34, 0.95);
+  color: #e9e6fa;
   box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+}
+
+/* ========================================
+   CHROME AUTOFILL FIX
+======================================== */
+
+.contact-form-group input:-webkit-autofill,
+.contact-form-group input:-webkit-autofill:hover,
+.contact-form-group input:-webkit-autofill:focus,
+.contact-form-group textarea:-webkit-autofill,
+.contact-form-group textarea:-webkit-autofill:hover,
+.contact-form-group textarea:-webkit-autofill:focus {
+  -webkit-text-fill-color: #e9e6fa;
+  caret-color: #e9e6fa;
+  -webkit-box-shadow: 0 0 0 1000px #11101d inset;
+  box-shadow: 0 0 0 1000px #11101d inset;
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  transition: background-color 9999s ease-in-out 0s;
 }
 
 /* ========================================

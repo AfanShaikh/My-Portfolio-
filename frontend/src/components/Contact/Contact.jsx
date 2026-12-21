@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { FaArrowRight, FaEnvelope, FaGithub, FaLinkedin } from "react-icons/fa";
 
+import contactService from "../../services/contactService";
 import "./Contact.css";
 
 const CONTACT_LINKS = [
@@ -24,8 +26,50 @@ const CONTACT_LINKS = [
 ];
 
 function Contact() {
-  const handleSubmit = (event) => {
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [feedback, setFeedback] = useState({
+    type: "",
+    message: "",
+  });
+
+  const handleSubmit = async (event) => {
     event.preventDefault();
+
+    if (isSubmitting) return;
+
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const contactData = Object.fromEntries(formData.entries());
+
+    setIsSubmitting(true);
+    setFeedback({ type: "", message: "" });
+
+    try {
+      const result = await contactService.submitMessage(contactData);
+
+      if (result.success) {
+        setFeedback({
+          type: "success",
+          message: result.message,
+        });
+
+        form.reset();
+      } else {
+        setFeedback({
+          type: "error",
+          message: result.message || "Unable to send your message.",
+        });
+      }
+    } catch (error) {
+      setFeedback({
+        type: "error",
+        message:
+          error.response?.data?.message ||
+          "Something went wrong. Please try again later.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -95,6 +139,7 @@ function Contact() {
                   id="contact-name"
                   name="name"
                   placeholder="Afan Shaikh"
+                  maxLength={100}
                   required
                 />
               </div>
@@ -106,6 +151,7 @@ function Contact() {
                   id="contact-email"
                   name="email"
                   placeholder="you@email.com"
+                  maxLength={255}
                   required
                 />
               </div>
@@ -118,6 +164,7 @@ function Contact() {
                 id="contact-subject"
                 name="subject"
                 placeholder="Job opportunity / collaboration / hello"
+                maxLength={150}
                 required
               />
             </div>
@@ -129,13 +176,28 @@ function Contact() {
                 name="message"
                 placeholder="Tell me what you have in mind..."
                 rows={5}
+                maxLength={5000}
                 required
               />
             </div>
 
-            <button type="submit" className="contact-submit-button">
-              Send Message
-              <FaArrowRight aria-hidden="true" />
+            {feedback.message && (
+              <p
+                className={`contact-form-feedback ${feedback.type}`}
+                role="status"
+                aria-live="polite"
+              >
+                {feedback.message}
+              </p>
+            )}
+
+            <button
+              type="submit"
+              className="contact-submit-button"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? "Sending..." : "Send Message"}
+              {!isSubmitting && <FaArrowRight aria-hidden="true" />}
             </button>
           </form>
         </div>
