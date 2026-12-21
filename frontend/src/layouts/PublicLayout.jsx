@@ -1,6 +1,6 @@
-
-import { Outlet } from 'react-router-dom'
-import Navbar from '../components/Navbar/Navbar'
+import { Outlet } from "react-router-dom";
+import Navbar from "../components/Navbar/Navbar";
+import Footer from "../components/Footer/Footer";
 
 function PublicLayout() {
   return (
@@ -10,8 +10,10 @@ function PublicLayout() {
       <main>
         <Outlet />
       </main>
+
+      <Footer />
     </>
-  )
+  );
 }
 
-export default PublicLayout
+export default PublicLayout;
